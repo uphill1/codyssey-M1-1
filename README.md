@@ -1,8 +1,8 @@
-# 나를 소개하는 웹페이지
+# Codyssey M1-1 · 나를 소개하는 웹페이지
 
 코디세이 AI/SW 기초의 웹 기초와 프론트엔드 과제입니다. HTML, CSS, JavaScript로 자기소개와 기술 스택을 보여주고, GitHub API에서 uphill1의 공개 저장소를 가져옵니다.
 
-HTML5, CSS3, JavaScript(ES6+)와 GitHub REST API를 사용했습니다. [GitHub Pages 배포 예정 주소](https://uphill1.github.io/codyssey-portfolio/)
+HTML5, CSS3, JavaScript(ES6+)와 GitHub REST API를 사용했습니다. [GitHub Pages 배포 예정 주소](https://uphill1.github.io/codyssey-M1-1/)
 
 ## 실행
 
