@@ -253,8 +253,9 @@ img { display: block; max-width: 100%; }
 
 .about-layout, .contact-layout { display: grid; gap: 1.6rem; }
 
-.about-content { display: flex; align-items: flex-start; gap: 1.05rem; }
+.about-content { display: flex; flex-direction: column; align-items: flex-start; gap: 1.05rem; }
 .about-content p:not(.about-lead) { color: var(--muted); word-break: keep-all; }
+.about-content p:not(.about-lead) + p { margin-top: .6rem; }
 .about-lead { margin-bottom: .3rem; font-size: 1.12rem; }
 .profile-image { flex: 0 0 auto; width: 4rem; height: 4rem; object-fit: cover; border: 1px solid var(--border); border-radius: .85rem; background: var(--surface); }
 .text-link { display: inline-block; margin-top: .6rem; color: var(--accent); font-weight: 720; text-underline-offset: .25em; }
@@ -330,6 +331,7 @@ img { display: block; max-width: 100%; }
   .hero h1 { font-size: clamp(2.9rem, 6.6vw, 5.15rem); }
   .hero-image { aspect-ratio: 1 / 1; }
   .about-layout, .contact-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); gap: 2.5rem; }
+  .about-content { flex-direction: row; }
   .profile-image { width: 5rem; height: 5rem; }
   .skills-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contact-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }

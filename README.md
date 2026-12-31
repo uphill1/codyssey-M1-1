@@ -25,9 +25,9 @@ python3 -m http.server 3000 --bind 0.0.0.0
 - `header`는 페이지 상단을 이루는 로고와 메뉴, 테마 버튼을 묶습니다. [상단 헤더](index.html#L15)
 - `nav`는 섹션으로 이동하는 주 메뉴를 묶고, `aria-label`로 하단의 소셜 링크 메뉴와 구별합니다. [주 내비게이션](index.html#L16)
 - `main`은 페이지의 핵심 콘텐츠를 담으며, 건너뛰기 링크의 목적지입니다. [본문](index.html#L36)
-- `section`은 소개, 기술, 프로젝트, 문의처럼 주제가 바뀌는 단위로 나눴습니다. 각 섹션에는 해당 영역을 설명하는 제목이 있습니다. [프로젝트 섹션](index.html#L81)
+- `section`은 소개, 기술, 프로젝트, 문의처럼 주제가 바뀌는 단위로 나눴습니다. 각 섹션에는 해당 영역을 설명하는 제목이 있습니다. [프로젝트 섹션](index.html#L83)
 - `article`은 저장소 한 개의 이름, 링크, 설명, 언어, 별 개수를 독립적인 카드로 묶습니다. [프로젝트 카드 템플릿](js/main.js#L130)
-- `footer`는 사이트를 마무리하는 저작권 문구와 GitHub 링크를 담습니다. [푸터](index.html#L132)
+- `footer`는 사이트를 마무리하는 저작권 문구와 GitHub 링크를 담습니다. [푸터](index.html#L134)
 
 ## CSS 변수와 반응형 레이아웃
 
@@ -39,7 +39,7 @@ python3 -m http.server 3000 --bind 0.0.0.0
 
 ### 모바일 퍼스트를 선택한 이유
 
-좁은 화면에서 제목과 버튼의 순서, 글자 가독성, 폼 입력 공간을 먼저 확보하기 위해 모바일 퍼스트를 선택했습니다. 미디어 쿼리 밖에 한 열로 읽을 수 있는 기본 배치를 두고, 공간이 넓어질 때 `min-width` 조건으로 필요한 규칙을 추가했습니다. [기본 메뉴](css/style.css#L124) · [태블릿 규칙](css/style.css#L325) · [데스크톱 규칙](css/style.css#L339)
+좁은 화면에서 제목과 버튼의 순서, 글자 가독성, 폼 입력 공간을 먼저 확보하기 위해 모바일 퍼스트를 선택했습니다. 미디어 쿼리 밖에 한 열로 읽을 수 있는 기본 배치를 두고, 공간이 넓어질 때 `min-width` 조건으로 필요한 규칙을 추가했습니다. [기본 메뉴](css/style.css#L124) · [태블릿 규칙](css/style.css#L326) · [데스크톱 규칙](css/style.css#L341)
 
 | 화면 폭 | 실제 배치 |
 | --- | --- |
@@ -47,7 +47,7 @@ python3 -m http.server 3000 --bind 0.0.0.0
 | 768px 이상 | 햄버거를 숨기고 가로 메뉴를 표시합니다. Hero는 두 열, Skills는 세 열이 됩니다. Contact의 이름과 이메일은 두 열에 놓이고, 메시지는 두 열 전체를 차지합니다. |
 | 1024px 이상 | 헤더 높이와 메뉴 간격, Skills와 Projects 카드의 간격과 내부 여백을 늘립니다. |
 
-헤더의 로고와 메뉴, Hero 버튼, 프로젝트 필터는 한 방향으로 정렬하기 쉬운 **Flexbox**를 사용합니다. 프로젝트 목록은 카드가 여러 행과 열에 놓이도록 **Grid**를 사용합니다. `auto-fit`과 `minmax(min(100%, 17.5rem), 1fr)`가 공간에 맞춰 카드 열 수와 너비를 조절합니다. Skills와 Contact에도 Grid를 적용해 768px부터 열 수를 지정합니다. [헤더 Flexbox](css/style.css#L110) · [프로젝트 Grid](css/style.css#L281)
+헤더의 로고와 메뉴, Hero 버튼, 프로젝트 필터는 한 방향으로 정렬하기 쉬운 **Flexbox**를 사용합니다. 프로젝트 목록은 카드가 여러 행과 열에 놓이도록 **Grid**를 사용합니다. `auto-fit`과 `minmax(min(100%, 17.5rem), 1fr)`가 공간에 맞춰 카드 열 수와 너비를 조절합니다. Skills와 Contact에도 Grid를 적용해 768px부터 열 수를 지정합니다. [헤더 Flexbox](css/style.css#L110) · [프로젝트 Grid](css/style.css#L282)
 
 ## DOM 이벤트와 상태
 
@@ -81,7 +81,7 @@ python3 -m http.server 3000 --bind 0.0.0.0
 - 처음 열 때 `readThemePreference()`는 `localStorage`에 저장된 `light` 또는 `dark`를 읽습니다. 값이 없거나 사용할 수 없으면 `prefers-color-scheme`으로 시스템 테마를 따르고, 시스템 다크 모드가 꺼져 있으면 라이트 모드를 사용합니다. 직접 고른 테마는 새로고침 후에도 복원됩니다. [테마 초기값과 전환](js/main.js#L19)
 - 모바일 햄버거 버튼은 메뉴의 `active` 클래스와 `aria-expanded`를 함께 갱신합니다. 메뉴 링크나 Esc로 닫을 수 있습니다. 앵커 이동에는 CSS의 `scroll-behavior: smooth`가 적용됩니다. [메뉴 상태](js/main.js#L50) · [부드러운 스크롤](css/style.css#L50)
 - 스크롤 위치가 **60px** 이상이면 헤더에 `scrolled` 클래스가 붙어 배경이 바뀝니다. **300px** 이상이면 맨 위로 버튼이 나타나고, 클릭하면 `window.scrollTo({ top: 0 })`으로 돌아갑니다. [스크롤 처리](js/main.js#L70)
-- `IntersectionObserver`에는 **`threshold: 0.2`**를 설정했습니다. 관찰 대상이 뷰포트와 겹치면 `reveal-visible` 클래스로 등장 효과를 적용하고 관찰을 해제합니다. 시스템에서 동작 줄이기를 켜면 등장 효과, 타이핑 효과와 부드러운 스크롤을 끕니다. [등장 효과](js/main.js#L82) · [동작 줄이기](css/style.css#L349)
+- `IntersectionObserver`에는 **`threshold: 0.2`**를 설정했습니다. 관찰 대상이 뷰포트와 겹치면 `reveal-visible` 클래스로 등장 효과를 적용하고 관찰을 해제합니다. 시스템에서 동작 줄이기를 켜면 등장 효과, 타이핑 효과와 부드러운 스크롤을 끕니다. [등장 효과](js/main.js#L82) · [동작 줄이기](css/style.css#L351)
 
 ### GitHub API 상태
 
